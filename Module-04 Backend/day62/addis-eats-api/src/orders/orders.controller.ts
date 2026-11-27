@@ -1,0 +1,164 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Patch,
+  Post,
+  Query,
+  Req,
+  Res,
+  UseGuards,
+  UsePipes,
+  ValidationPipe,
+} from '@nestjs/common';
+import {
+  ApiBadRequestResponse,
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiForbiddenResponse,
+  ApiNoContentResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+  ApiUnauthorizedResponse,
+} from '@nestjs/swagger';
+import type { Request, Response } from 'express';
+import type { AuthenticatedUser } from '../auth/auth.types';
+import { Roles } from '../common/decorators/roles.decorator';
+import { OrderResponseDto } from '../common/swagger/order-response.dto';
+import { CreateOrderDto } from './dto/create-order.dto';
+import { FindOrdersQuery } from './dto/find-orders-query.dto';
+import { UpdateStatusDto } from './dto/update-status.dto';
+import { CurrentOrder, CheckPolicy } from './order-policy.decorator';
+import { OrderPolicyGuard } from './order-policy.guard';
+import { OrderService } from './order.service';
+import type { Order } from './order.types';
+
+interface AuthenticatedRequest extends Request {
+  user: AuthenticatedUser;
+}
+
+@ApiTags('orders')
+@ApiBearerAuth('bearer')
+@Controller({ path: 'orders', version: '1' })
+export class OrdersController {
+  constructor(private readonly orderService: OrderService) {}
+
+  @UsePipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: false,
+      transform: true,
+    }),
+  )
+  @Get()
+  @ApiOperation({ summary: 'Get orders accessible to the current user' })
+  @ApiOkResponse({
+    description: 'Orders retrieved successfully.',
+    type: OrderResponseDto,
+    isArray: true,
+  })
+  @ApiUnauthorizedResponse({
+    description: 'Missing or invalid access token.',
+  })
+  findAll(
+    @Query() query: FindOrdersQuery,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.orderService.findAll(query, request.user);
+  }
+
+  @UseGuards(OrderPolicyGuard)
+  @CheckPolicy('read')
+  @Get(':id')
+  @ApiOperation({ summary: 'Get an order by ID' })
+  @ApiOkResponse({
+    description: 'Order retrieved successfully.',
+    type: OrderResponseDto,
+  })
+  @ApiNotFoundResponse({ description: 'Order not found.' })
+  @ApiUnauthorizedResponse({
+    description: 'Missing or invalid access token.',
+  })
+  findOne(@CurrentOrder() order: Order) {
+    return order;
+  }
+
+  @UseGuards(OrderPolicyGuard)
+  @CheckPolicy('updateStatus')
+  @UsePipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  )
+  @Patch(':id/status')
+  @ApiOperation({ summary: 'Update an order status' })
+  @ApiOkResponse({
+    description: 'Order status updated successfully.',
+    type: OrderResponseDto,
+  })
+  @ApiBadRequestResponse({ description: 'Invalid order status.' })
+  @ApiNotFoundResponse({ description: 'Order not found.' })
+  @ApiUnauthorizedResponse({
+    description: 'Missing or invalid access token.',
+  })
+  @ApiForbiddenResponse({
+    description: 'Insufficient permission to update this order.',
+  })
+  updateStatus(@CurrentOrder() order: Order, @Body() dto: UpdateStatusDto) {
+    return this.orderService.updateStatus(order, dto.status);
+  }
+
+  @UseGuards(OrderPolicyGuard)
+  @CheckPolicy('cancel')
+  @Delete(':id')
+  @HttpCode(204)
+  @ApiOperation({ summary: 'Delete an order' })
+  @ApiNoContentResponse({ description: 'Order deleted successfully.' })
+  @ApiNotFoundResponse({ description: 'Order not found.' })
+  @ApiUnauthorizedResponse({
+    description: 'Missing or invalid access token.',
+  })
+  @ApiForbiddenResponse({
+    description:
+      'Only the order owner can cancel a pending order, or staff can cancel any order.',
+  })
+  remove(@CurrentOrder() order: Order): void {
+    this.orderService.remove(order.id);
+  }
+
+  @Roles('customer')
+  @UsePipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  )
+  @Post()
+  @ApiOperation({ summary: 'Create an order for the authenticated customer' })
+  @ApiCreatedResponse({
+    description: 'Order created successfully.',
+    type: OrderResponseDto,
+  })
+  @ApiBadRequestResponse({ description: 'Invalid order data.' })
+  @ApiUnauthorizedResponse({
+    description: 'Missing or invalid access token.',
+  })
+  @ApiForbiddenResponse({ description: 'Customer role required.' })
+  create(
+    @Body() createOrderDto: CreateOrderDto,
+    @Req() request: AuthenticatedRequest,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const order = this.orderService.create(createOrderDto, request.user.id);
+
+    response.location(`/api/v1/orders/${order.id}`);
+    return order;
+  }
+}
