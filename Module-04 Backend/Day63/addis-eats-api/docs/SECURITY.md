@@ -1,4 +1,4 @@
-# Day 63 — API Security Assessment
+# Day 63 - API Security Assessment
 
 ## Overview
 
@@ -23,7 +23,7 @@ The purpose was to test whether the API protects authentication, authorization, 
 
 ## 2. Detailed Findings
 
-### Attack 1 — Order Ownership (API1)
+### Attack 1 - Order Ownership (API1)
 
 Tested order IDs 1–250 using a customer access token.
 
@@ -33,8 +33,9 @@ Tested order IDs 1–250 using a customer access token.
 - No other customer's order was exposed in the tested range.
 
 **Result:** PASS for the tested data.
+![Order Ownership Test](./security-screenshots/01-order-ownership-cross-customer-denied.png)
 
-### Attack 2 — Mass Assignment (API3)
+### Attack 2 - Mass Assignment (API3)
 
 Attempted to register a customer while supplying:
 
@@ -46,8 +47,9 @@ The API rejected the request with:
 - Message: `property roles should not exist`
 
 **Result:** PASS.
+![Mass Assignment Test](./security-screenshots/02-mass-assignment.png)
 
-### Attack 3 — Login Rate Limiting (API6)
+### Attack 3 - Login Rate Limiting (API6)
 
 Submitted six consecutive login attempts using an incorrect password.
 
@@ -56,8 +58,9 @@ Submitted six consecutive login attempts using an incorrect password.
 - Response included `Retry-After: 60`.
 
 **Result:** PASS.
+![Login Rate Limiting Test](./security-screenshots/03-login-rate-limit-blocked.png)
 
-### Attack 4 — Large Request Body (API4)
+### Attack 4 - Large Request Body (API4)
 
 Submitted a JSON request with a 5 MB payload.
 
@@ -69,8 +72,9 @@ The API returned:
 The API rejected the oversized request.
 
 **Result:** PASS.
+![Large Request Body Test](./security-screenshots/04-large-request-body.png)
 
-### Attack 5 — Customer Delete Permission (API5)
+### Attack 5 - Customer Delete Permission (API5)
 
 Attempted to permanently delete an order using a valid customer access token.
 
@@ -90,8 +94,9 @@ The global RolesGuard checks the authenticated user's role and rejects customers
 The request was repeated with a refreshed customer access token to confirm that the 403 response was caused by authorization rather than an expired token.
 
 **Result:** PASS. Customers cannot permanently delete orders through this endpoint.
+![Customer Delete Forbidden Test](./security-screenshots/05-customer-delete-forbidden.png)
 
-### Attack 6 — Missing Authentication (API2)
+### Attack 6 - Missing Authentication (API2)
 
 Requested:
 
@@ -102,16 +107,18 @@ without an Authorization header.
 The API returned HTTP 401 Unauthorized.
 
 **Result:** PASS.
+![Missing Authentication Test](./security-screenshots/06-missing-authentication.png)
 
-### Attack 7 — Expired Access Token (API2)
+### Attack 7 - Expired Access Token (API2)
 
 Generated an expired JWT access token and requested the protected endpoint.
 
 The API returned HTTP 401 Unauthorized.
 
 **Result:** PASS.
+![Expired Access Token Test](./security-screenshots/07-expired-access-token.png)
 
-### Attack 8 — Swagger in Production (API8, API9)
+### Attack 8 - Swagger in Production (API8, API9)
 
 Started the application with:
 
@@ -124,8 +131,9 @@ Then requested:
 The API returned HTTP 404 Not Found.
 
 **Result:** PASS.
+![Swagger Disabled in Production Test](./security-screenshots/08-swagger-disabled-production.png)
 
-### Attack 9 — Untrusted CORS Origin (API8)
+### Attack 9 - Untrusted CORS Origin (API8)
 
 Sent an OPTIONS preflight request using:
 
@@ -136,8 +144,9 @@ The API returned HTTP 204 No Content but did not include an `Access-Control-Allo
 A browser enforcing CORS will block the frontend from accessing the response.
 
 **Result:** PASS for browser CORS enforcement.
+![Untrusted CORS Origin Test](./security-screenshots/09-untrusted-cors-origin.png)
 
-### Attack 10 — Internal Server Error (API8)
+### Attack 10 - Internal Server Error (API8)
 
 Temporarily added a test endpoint that deliberately threw a JavaScript error.
 
@@ -151,6 +160,7 @@ The API returned:
 The temporary endpoint was subsequently removed and verified to return HTTP 404.
 
 **Result:** PASS.
+![Internal Server Error Test](./security-screenshots/10-internal-server-error.png)
 
 ## 3. Final Automated Verification
 
