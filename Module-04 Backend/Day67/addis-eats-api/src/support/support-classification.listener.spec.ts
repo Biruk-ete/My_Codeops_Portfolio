@@ -1,3 +1,4 @@
+
 import { jest } from '@jest/globals';
 
 import { TriageService } from '../common/ai/triage.service';
@@ -29,6 +30,7 @@ describe('SupportClassificationListener', () => {
   };
 
   const logger = {
+    info: jest.fn(),
     error: jest.fn(),
   };
 
@@ -52,7 +54,9 @@ describe('SupportClassificationListener', () => {
 
     listener.handleSupportMessage(event);
 
-    expect(triageService.triage).toHaveBeenCalledWith('My food never arrived.');
+    expect(triageService.triage).toHaveBeenCalledWith(
+      'My food never arrived.',
+    );
 
     await new Promise<void>((resolve) => setImmediate(resolve));
 
@@ -62,6 +66,15 @@ describe('SupportClassificationListener', () => {
     );
 
     expect(repository.markFailed).not.toHaveBeenCalled();
+
+    expect(logger.info).toHaveBeenCalledWith(
+      {
+        messageId: 'message-1',
+        category: classification.category,
+        urgency: classification.urgency,
+      },
+      'Support message classified successfully',
+    );
   });
 
   it('should mark the message as failed when classification fails', async () => {

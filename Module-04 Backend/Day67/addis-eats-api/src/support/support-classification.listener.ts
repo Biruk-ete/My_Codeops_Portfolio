@@ -34,6 +34,15 @@ export class SupportClassificationListener {
         event.messageId,
         classification,
       );
+
+      this.logger.info(
+        {
+          messageId: event.messageId,
+          category: classification.category,
+          urgency: classification.urgency,
+        },
+        'Support message classified successfully',
+      );
     } catch (error) {
       this.supportRepository.markFailed(event.messageId);
 

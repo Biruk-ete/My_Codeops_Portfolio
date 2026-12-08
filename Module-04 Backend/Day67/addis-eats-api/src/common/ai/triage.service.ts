@@ -1,3 +1,4 @@
+
 import { Inject, Injectable, RequestTimeoutException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
@@ -15,7 +16,7 @@ const FALLBACK: TriageResultDto = {
   urgency: 'LOW',
 };
 
-const AI_TIMEOUT_MS = 5000;
+const AI_TIMEOUT_MS = 35_000;
 
 @Injectable()
 export class TriageService {

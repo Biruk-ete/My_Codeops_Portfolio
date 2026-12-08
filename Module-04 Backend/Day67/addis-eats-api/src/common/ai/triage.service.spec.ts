@@ -215,7 +215,7 @@ describe('TriageService', () => {
     });
   });
 
-  it('should throw a request timeout when AI does not respond within five seconds', async () => {
+  it('should throw a request timeout when AI does not respond within 35 seconds', async () => {
     jest.useFakeTimers();
 
     ai.complete.mockReturnValue(new Promise(() => {}));
@@ -226,7 +226,7 @@ describe('TriageService', () => {
       'AI classification timed out',
     );
 
-    await jest.advanceTimersByTimeAsync(5000);
+    await jest.advanceTimersByTimeAsync(35_000);
     await assertion;
   });
 
