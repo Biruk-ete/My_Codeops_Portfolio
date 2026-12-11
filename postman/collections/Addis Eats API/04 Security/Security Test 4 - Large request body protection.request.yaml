@@ -1,0 +1,52 @@
+$kind: http-request
+name: Registration rejects oversized request bodies
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: text
+  content: "{}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |
+      const largeText = "A".repeat(5 * 1024 * 1024);
+
+      const body = JSON.stringify({
+        email: `large-${Date.now()}@example.com`,
+        password: `Random-${Date.now()}-${Math.random()}`,
+        extra: largeText
+      });
+
+      pm.request.body.update({
+        mode: "raw",
+        raw: body
+      });
+
+      pm.request.headers.upsert({
+        key: "Content-Type",
+        value: "application/json"
+      });
+
+      console.log("Generated JSON size:", body.length);
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      pm.test("Oversized request body is rejected with HTTP 413", function () {
+        pm.response.to.have.status(413);
+      });
+
+      pm.test("Payload too large response has the expected error shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("statusCode", 413);
+        pm.expect(response).to.have.property("message", "Request body is too large");
+        pm.expect(response).to.have.property("path").that.is.a("string");
+        pm.expect(response).to.have.property("timestamp").that.is.a("string");
+        pm.expect(response).to.have.property("requestId").that.is.a("string");
+      });
+    language: text/javascript
+order: 6000

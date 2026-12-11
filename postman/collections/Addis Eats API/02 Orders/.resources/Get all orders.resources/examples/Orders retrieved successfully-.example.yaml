@@ -1,0 +1,62 @@
+$kind: http-example
+name: Orders retrieved successfully.
+request:
+  url: "{{baseUrl}}/orders?limit=20&offset=0&sort=customerName"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: x-api-key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  queryParams:
+    limit: "20"
+    offset: "0"
+    sort: customerName
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 5258.457749280897,
+          "customerName": "string",
+          "area": "Piassa",
+          "status": "preparing",
+          "dishes": [
+            {
+              "name": "string",
+              "priceSantim": 4290.273054279825
+            },
+            {
+              "name": "string",
+              "priceSantim": 4337.361584880635
+            }
+          ],
+          "totalSantim": 7671.1010017818835,
+          "telebirrPhone": "string"
+        },
+        {
+          "id": 9227.463219654333,
+          "customerName": "string",
+          "area": "Megenagna",
+          "status": "confirmed",
+          "dishes": [
+            {
+              "name": "string",
+              "priceSantim": 222.8929677458613
+            },
+            {
+              "name": "string",
+              "priceSantim": 925.1007055622451
+            }
+          ],
+          "totalSantim": 3526.636816759525,
+          "telebirrPhone": "string"
+        }
+      ]
+order: 1000

@@ -1,0 +1,32 @@
+$kind: http-request
+name: Get an order by ID
+url: "{{baseUrl}}/orders/{{orderId}}"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: inherit
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Order retrieval succeeds with HTTP 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Retrieved order has the expected response shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id").that.is.a("number");
+        pm.expect(response).to.have.property("customerName").that.is.a("string");
+        pm.expect(response).to.have.property("status").that.is.a("string");
+        pm.expect(response).to.have.property("dishes").that.is.an("array");
+        pm.expect(response).to.have.property("totalSantim").that.is.a("number");
+      });
+
+      pm.test("Returned order ID matches the saved order ID", function () {
+        const response = pm.response.json();
+
+        pm.expect(response.id).to.eql(Number(pm.environment.get("orderId")));
+      });
+    language: text/javascript
+order: 2000

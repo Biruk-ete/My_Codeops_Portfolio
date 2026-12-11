@@ -1,0 +1,42 @@
+$kind: http-request
+name: Create a new restaurant
+url: "{{baseUrl}}/restaurants"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |
+    {
+      "name": "{{restaurantTestName}}",
+      "area": "Bole",
+      "isOpen": true
+    }
+scripts:
+  - type: beforeRequest
+    code: |
+      const restaurantName = `Newman Restaurant ${Date.now()}`;
+      pm.variables.set("restaurantTestName", restaurantName);
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      pm.test("Restaurant creation succeeds with HTTP 201", function () {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test("Created restaurant has the expected response shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id");
+        pm.expect(response.id).to.be.a("number");
+        pm.expect(response).to.have.property("name", pm.variables.get("restaurantTestName"));
+        pm.expect(response).to.have.property("area", "Bole");
+        pm.expect(response).to.have.property("isOpen", true);
+      });
+
+      if (pm.response.code === 201) {
+        pm.environment.set("restaurantId", pm.response.json().id);
+      }
+    language: text/javascript
+order: 3000

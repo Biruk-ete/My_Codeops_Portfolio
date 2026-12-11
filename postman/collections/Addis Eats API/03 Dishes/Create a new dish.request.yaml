@@ -1,0 +1,48 @@
+$kind: http-request
+name: Create a new dish
+url: "{{baseUrl}}/dishes"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: |
+    {
+      "name": "{{dishTestName}}",
+      "priceSantim": 42000
+    }
+auth:
+  type: inherit
+scripts:
+  - type: beforeRequest
+    code: |
+      const dishName = `Newman Test Dish ${Date.now()}`;
+      pm.variables.set("dishTestName", dishName);
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      pm.test("Restaurant creates a dish with HTTP 201", function () {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test("Created dish has the expected response shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id");
+        pm.expect(response).to.have.property("name").that.is.a("string");
+        pm.expect(response).to.have.property("priceSantim").that.is.a("number");
+        pm.expect(response).to.have.property("restaurantId").that.is.a("number");
+      });
+
+      pm.test("Created dish matches the submitted data", function () {
+        const response = pm.response.json();
+
+        pm.expect(response.name).to.eql(pm.variables.get("dishTestName"));
+        pm.expect(response.priceSantim).to.eql(42000);
+      });
+
+      if (pm.response.code === 201) {
+        pm.environment.set("dishId", pm.response.json().id);
+      }
+    language: text/javascript
+order: 3000

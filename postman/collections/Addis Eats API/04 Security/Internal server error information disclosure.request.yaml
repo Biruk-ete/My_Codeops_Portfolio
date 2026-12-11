@@ -1,0 +1,52 @@
+$kind: http-request
+url: "{{baseUrl}}/security-test-error"
+method: GET
+auth:
+  type: inherit
+  credentials:
+    id: 280161ed-b1c3-4e9e-999c-c83ab6f40fdf
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Internal server error returns HTTP 500\", function () {\r
+
+      \  pm.response.to.have.status(500);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Error response has the expected shape\", function () {\r
+
+      \  const response = pm.response.json();\r
+
+      \r
+
+      \  pm.expect(response).to.have.property(\"statusCode\", 500);\r
+
+      \  pm.expect(response).to.have.property(\"message\", \"Internal server error\");\r
+
+      \  pm.expect(response).to.have.property(\"path\").that.is.a(\"string\");\r
+
+      \  pm.expect(response).to.have.property(\"timestamp\").that.is.a(\"string\");\r
+
+      \  pm.expect(response).to.have.property(\"requestId\").that.is.a(\"string\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Internal error details are not exposed\", function () {\r
+
+      \  const body = pm.response.text();\r
+
+      \r
+
+      \  pm.expect(body).not.to.include(\"Sensitive internal test error\");\r
+
+      \  pm.expect(body).not.to.include(\"at Error\");\r
+
+      \  pm.expect(body).not.to.include(\"stack\");\r
+
+      });"
+    language: text/javascript
+order: 12000

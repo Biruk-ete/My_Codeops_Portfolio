@@ -1,0 +1,24 @@
+$kind: http-request
+name: Customer cannot delete an order
+url: "{{baseUrl}}/orders/{{orderId}}"
+method: DELETE
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Customer cannot delete an order with HTTP 403", function () {
+        pm.response.to.have.status(403);
+      });
+
+      pm.test("Forbidden response has the expected error shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("statusCode", 403);
+        pm.expect(response).to.have.property("message").that.is.a("string");
+        pm.expect(response).to.have.property("path").that.is.a("string");
+        pm.expect(response).to.have.property("timestamp").that.is.a("string");
+        pm.expect(response).to.have.property("requestId").that.is.a("string");
+      });
+    language: text/javascript
+order: 12000

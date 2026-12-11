@@ -1,0 +1,26 @@
+$kind: http-example
+name: Dish created successfully.
+request:
+  url: "{{baseUrl}}/dishes"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 2277.081344064228,
+        "restaurantId": 3381.495012088176,
+        "name": "string",
+        "priceSantim": 1177.5560968588095
+      }
+order: 1000

@@ -1,0 +1,20 @@
+$kind: http-example
+name: Missing or invalid API key.
+request:
+  url: "{{baseUrl}}/orders?limit=20&offset=0&sort=customerName"
+  method: GET
+  headers:
+    - key: x-api-key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  queryParams:
+    limit: "20"
+    offset: "0"
+    sort: customerName
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,61 @@
+$kind: http-example
+name: Dish updated successfully.
+request:
+  url: "{{baseUrl}}/api/v1/dishes/:id"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: "4908.552193881377"
+  body:
+    type: json
+    content: |-
+      {
+        "name": "string",
+        "priceSantim": 4155.4973175463865
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 8977.83874023761,
+        "restaurantId": 8087.216610523929,
+        "name": "string",
+        "priceSantim": 7890.60802110781
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "restaurantId": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "priceSantim": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "restaurantId",
+          "name",
+          "priceSantim"
+        ]
+      }
+order: 1000

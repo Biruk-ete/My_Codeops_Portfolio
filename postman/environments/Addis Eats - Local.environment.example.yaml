@@ -1,0 +1,37 @@
+name: Addis Eats - Local
+values:
+  - key: baseUrl
+    value: 'http://localhost:3000/api/v1'
+
+  - key: accessToken
+    value: ''
+
+  - key: refreshToken
+    value: ''
+
+  - key: customer1Email
+    value: ''
+  - key: customer1Password
+    value: ''
+
+  - key: customer2Email
+    value: ''
+  - key: customer2Password
+    value: ''
+
+  - key: courierEmail
+    value: ''
+  - key: courierPassword
+    value: ''
+
+  - key: restaurantEmail
+    value: ''
+  - key: restaurantPassword
+    value: ''
+
+  - key: staffEmail
+    value: ''
+  - key: staffPassword
+    value: ''
+
+color: 120

@@ -1,0 +1,60 @@
+$kind: http-request
+url: "{{baseUrl}}/restaurants?limit=20&offset=0&sort=name"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: limit
+    value: "20"
+    disabled: false
+    description: ""
+  - key: offset
+    value: "0"
+    disabled: false
+    description: ""
+  - key: sort
+    value: name
+    disabled: false
+    description: ""
+  - key: area
+    value: Piassa
+    disabled: true
+    description: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Restaurants request succeeds", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Response contains the expected restaurant list shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("items").that.is.an("array");
+        pm.expect(response).to.have.property("total").that.is.a("number");
+        pm.expect(response).to.have.property("limit").that.is.a("number");
+        pm.expect(response).to.have.property("offset").that.is.a("number");
+      });
+
+      pm.test("Each restaurant has the required fields", function () {
+        const response = pm.response.json();
+
+        response.items.forEach((restaurant) => {
+          pm.expect(restaurant).to.have.property("id");
+          pm.expect(restaurant).to.have.property("name").that.is.a("string");
+          pm.expect(restaurant).to.have.property("area").that.is.a("string");
+          pm.expect(restaurant).to.have.property("isOpen").that.is.a("boolean");
+        });
+      });
+
+      pm.test("Response time is within acceptable limits", function () {
+        pm.expect(pm.response.responseTime).to.be.below(500);
+      });
+
+      pm.test("Content-Type is application/json", function () {
+        pm.response.to.have.header("Content-Type", "application/json; charset=utf-8");
+      });
+    language: text/javascript
+settings: {}
+examples: ./.resources/Get all restaurants.resources/examples
+order: 2000

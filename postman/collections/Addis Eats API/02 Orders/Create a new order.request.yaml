@@ -1,0 +1,50 @@
+$kind: http-request
+name: Create a new order
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: |
+    {
+      "restaurantId": {{restaurantId}},
+      "customerName": "Newman Test Customer",
+      "area": "Bole",
+      "dishes": [
+        {
+          "name": "Doro Wot",
+          "priceSantim": 42000
+        }
+      ]
+    }
+auth:
+  type: inherit
+  credentials:
+    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Order creation succeeds with HTTP 201", function () {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test("Created order has the expected response shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id").that.is.a("number");
+        pm.expect(response).to.have.property("customerName").that.is.a("string");
+        pm.expect(response).to.have.property("restaurantId").that.is.a("number");
+        pm.expect(response).to.have.property("area").that.is.a("string");
+        pm.expect(response).to.have.property("status").that.is.a("string");
+        pm.expect(response).to.have.property("dishes").that.is.an("array");
+        pm.expect(response).to.have.property("totalSantim").that.is.a("number");
+
+        pm.expect(response.restaurantId).to.eql(Number(pm.environment.get("restaurantId")));
+      });
+
+      if (pm.response.code === 201) {
+        pm.environment.set("orderId", pm.response.json().id);
+      }
+    language: text/javascript
+order: 3000

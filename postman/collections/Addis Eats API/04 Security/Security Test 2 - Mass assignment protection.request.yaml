@@ -1,0 +1,47 @@
+$kind: http-request
+name: Registration rejects mass assignment
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: |
+    {
+      "email": "{{massAssignmentEmail}}",
+      "password": "TestPassword@123"
+    //   "roles": ["staff"]
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |
+      pm.environment.set(
+        "massAssignmentEmail",
+        `security-${Date.now()}@example.com`
+      );
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      pm.test("Mass assignment is rejected with HTTP 400", function () {
+        pm.response.to.have.status(400);
+      });
+
+      pm.test("Validation error has the expected response shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("statusCode", 400);
+        pm.expect(response).to.have.property("message").that.is.an("array");
+        pm.expect(response).to.have.property("path").that.is.a("string");
+        pm.expect(response).to.have.property("timestamp").that.is.a("string");
+        pm.expect(response).to.have.property("requestId").that.is.a("string");
+      });
+
+      pm.test("Validation rejects the unauthorized roles property", function () {
+        const response = pm.response.json();
+
+        pm.expect(response.message).to.include("property roles should not exist");
+      });
+    language: text/javascript
+order: 4000

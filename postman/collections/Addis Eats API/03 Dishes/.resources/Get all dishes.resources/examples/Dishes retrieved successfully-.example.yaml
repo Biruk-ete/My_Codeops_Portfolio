@@ -1,0 +1,40 @@
+$kind: http-example
+name: Dishes retrieved successfully.
+request:
+  url: "{{baseUrl}}/dishes?restaurantId=2744.612327897229&limit=20&offset=0&sort=name"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: restaurantId
+      value: "2744.612327897229"
+      description: Filter dishes by restaurant ID.
+    - key: limit
+      value: "20"
+    - key: offset
+      value: "0"
+    - key: sort
+      value: name
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 6929.543925871505,
+          "restaurantId": 2458.0826096054884,
+          "name": "string",
+          "priceSantim": 1735.7283353947994
+        },
+        {
+          "id": 5815.468927760603,
+          "restaurantId": 9063.993798872118,
+          "name": "string",
+          "priceSantim": 4499.863265363745
+        }
+      ]
+order: 1000

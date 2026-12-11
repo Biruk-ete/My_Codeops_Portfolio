@@ -1,0 +1,21 @@
+$kind: http-example
+name: Dish not found.
+request:
+  url: "{{baseUrl}}/api/v1/dishes/:id"
+  method: DELETE
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: "4908.552193881377"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 5000

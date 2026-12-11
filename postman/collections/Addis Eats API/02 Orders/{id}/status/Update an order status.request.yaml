@@ -1,0 +1,39 @@
+$kind: http-request
+name: Update an order status
+url: "{{baseUrl}}/orders/{{orderId}}/status"
+method: PATCH
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: |
+    {
+      "status": "confirmed"
+    }
+auth:
+  type: inherit
+  credentials:
+    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Restaurant updates its own order with HTTP 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Updated order has the expected response shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id").that.is.a("number");
+        pm.expect(response).to.have.property("status").that.is.a("string");
+        pm.expect(response).to.have.property("customerName").that.is.a("string");
+        pm.expect(response).to.have.property("totalSantim").that.is.a("number");
+      });
+
+      pm.test("Order status is updated to confirmed", function () {
+        const response = pm.response.json();
+
+        pm.expect(response.status).to.eql("confirmed");
+      });
+    language: text/javascript
+order: 1000

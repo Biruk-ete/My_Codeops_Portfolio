@@ -1,0 +1,14 @@
+$kind: http-example
+name: Restaurant not found.
+request:
+  url: "{{baseUrl}}/restaurants/:id"
+  method: GET
+  pathVariables:
+    id: "2744.612327897229"
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 3000

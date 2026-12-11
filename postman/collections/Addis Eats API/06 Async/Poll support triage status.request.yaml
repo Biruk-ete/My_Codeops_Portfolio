@@ -1,0 +1,58 @@
+$kind: http-request
+url: "{{baseUrl}}/support-messages/{{supportMessageId}}"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: inherit
+  credentials:
+    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+
+      pm.test("Support status request succeeds", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Response contains a valid support status", function () {
+        pm.expect(response.status).to.be.oneOf([
+          "PENDING",
+          "COMPLETED",
+          "FAILED"
+        ]);
+      });
+
+      if (response.status === "COMPLETED") {
+        pm.test("Support message classification is available", function () {
+          pm.expect(response).to.have.property("classification");
+        });
+
+        pm.environment.unset("supportPollAttempts");
+        pm.execution.setNextRequest(null);
+      } else if (response.status === "FAILED") {
+        pm.environment.unset("supportPollAttempts");
+        pm.execution.setNextRequest(null);
+        pm.test("Support classification completed successfully", function () {
+          pm.expect(response.status).to.eql("COMPLETED");
+        });
+      } else {
+        const attempts = Number(
+          pm.environment.get("supportPollAttempts") || "0"
+        ) + 1;
+
+        pm.environment.set("supportPollAttempts", String(attempts));
+
+        if (attempts >= 20) {
+          pm.execution.setNextRequest(null);
+          pm.test("Support classification completed before timeout", function () {
+            pm.expect(response.status).to.eql("COMPLETED");
+          });
+        } else {
+          pm.execution.setNextRequest("Poll support triage status");
+        }
+      }
+    language: text/javascript
+settings: {}
+order: 3996

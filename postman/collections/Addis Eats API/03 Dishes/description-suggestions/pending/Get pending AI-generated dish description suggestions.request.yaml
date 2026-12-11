@@ -1,0 +1,81 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/dishes/description-suggestions/pending"
+method: GET
+auth:
+  type: inherit
+  credentials:
+    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Staff retrieves pending suggestions with HTTP 200\", function () {\r
+
+      \  pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      const pendingSuggestions = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Response is an array\", function () {\r
+
+      \  pm.expect(pendingSuggestions).to.be.an(\"array\");\r
+
+      });\r
+
+      \r
+
+      if (Array.isArray(pendingSuggestions)) {\r
+
+      \  pm.test(\"Each suggestion has the expected fields\", function () {\r
+
+      \    pendingSuggestions.forEach((suggestion) => {\r
+
+      \      pm.expect(suggestion).to.have.property(\"id\").that.is.a(\"number\");\r
+
+      \      pm.expect(suggestion).to.have.property(\"dishId\").that.is.a(\"number\");\r
+
+      \      pm.expect(suggestion).to.have.property(\"restaurantId\").that.is.a(\"number\");\r
+
+      \      pm.expect(suggestion).to.have.property(\"suggestedDescription\").that.is.a(\"string\");\r
+
+      \      pm.expect(suggestion).to.have.property(\"status\", \"PENDING\");\r
+
+      \      pm.expect(suggestion).to.have.property(\"generatedAt\").that.is.a(\"string\");\r
+
+      \    });\r
+
+      \  });\r
+
+      \r
+
+      \  if (pendingSuggestions.length >= 1) {\r
+
+      \    pm.environment.set(\"approveSuggestionId\", pendingSuggestions[0].id);\r
+
+      \  } else {\r
+
+      \    pm.environment.unset(\"approveSuggestionId\");\r
+
+      \  }\r
+
+      \r
+
+      \  if (pendingSuggestions.length >= 2) {\r
+
+      \    pm.environment.set(\"rejectSuggestionId\", pendingSuggestions[1].id);\r
+
+      \  } else {\r
+
+      \    pm.environment.unset(\"rejectSuggestionId\");\r
+
+      \  }\r
+
+      }"
+    language: text/javascript
+settings: {}
+examples: ./.resources/Get pending AI-generated dish description suggestions.resources/examples
+order: 1000

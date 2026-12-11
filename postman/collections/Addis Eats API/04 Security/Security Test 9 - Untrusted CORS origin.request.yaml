@@ -1,0 +1,24 @@
+$kind: http-request
+name: Untrusted CORS origin is rejected
+url: "{{baseUrl}}/auth/me"
+method: OPTIONS
+headers:
+  Origin: https://evil.example
+  Access-Control-Request-Method: GET
+  Access-Control-Request-Headers: authorization
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("CORS preflight returns HTTP 204", function () {
+        pm.response.to.have.status(204);
+      });
+
+      pm.test("Untrusted origin is not allowed by CORS", function () {
+        pm.expect(
+          pm.response.headers.has("Access-Control-Allow-Origin")
+        ).to.be.false;
+      });
+    language: text/javascript
+order: 11000

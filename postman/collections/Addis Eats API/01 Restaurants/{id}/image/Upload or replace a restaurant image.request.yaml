@@ -1,0 +1,52 @@
+$kind: http-request
+name: Upload or replace a restaurant image
+url: "{{baseUrl}}/restaurants/{{restaurantId}}/image"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - ""
+        - /C:/Users/biruk/Downloads/Google Maps.jpg
+      description: ""
+      disabled: false
+auth:
+  type: inherit
+  credentials:
+    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Restaurant image upload succeeds with HTTP 201", function () {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test("Updated restaurant has the expected response shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id").that.is.a("number");
+        pm.expect(response).to.have.property("name").that.is.a("string");
+        pm.expect(response).to.have.property("area").that.is.a("string");
+        pm.expect(response).to.have.property("isOpen").that.is.a("boolean");
+      });
+
+      pm.test("Restaurant image and thumbnail keys are returned", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("imageKey").that.is.a("string").and.not.empty;
+        pm.expect(response).to.have.property("thumbnailKey").that.is.a("string").and.not.empty;
+      });
+
+      pm.test("Updated restaurant ID matches the requested ID", function () {
+        const response = pm.response.json();
+
+        pm.expect(response.id).to.eql(Number(pm.environment.get("restaurantId")));
+      });
+    language: text/javascript
+settings: {}
+examples: ./.resources/Upload or replace a restaurant image.resources/examples
+order: 1000

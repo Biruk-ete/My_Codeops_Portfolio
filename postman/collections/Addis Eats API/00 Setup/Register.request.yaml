@@ -1,0 +1,37 @@
+$kind: http-request
+name: Register a new customer
+url: "{{baseUrl}}/auth/register"
+method: POST
+body:
+  type: json
+  content: |
+    {
+      "email": "{{registrationEmail}}",
+      "password": "{{registrationPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |
+      const uniqueEmail = `newman-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
+
+      pm.variables.set("registrationEmail", uniqueEmail);
+      pm.variables.set("registrationPassword", "Registration@123");
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      pm.test("Registration succeeds with HTTP 201", function () {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test("Registration response has the expected customer shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id").that.is.a("string").and.not.empty;
+        pm.expect(response).to.have.property("email", pm.variables.get("registrationEmail"));
+        pm.expect(response).to.have.property("roles").that.is.an("array");
+        pm.expect(response.roles).to.include("customer");
+      });
+    language: text/javascript
+order: 1000

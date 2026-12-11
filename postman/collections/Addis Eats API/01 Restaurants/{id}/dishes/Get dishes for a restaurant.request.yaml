@@ -1,0 +1,43 @@
+$kind: http-request
+name: Get dishes for a restaurant
+url: "{{baseUrl}}/restaurants/{{restaurantId}}/dishes"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Restaurant dishes request succeeds with HTTP 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Restaurant dishes response has the expected pagination shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("items").that.is.an("array");
+        pm.expect(response).to.have.property("total").that.is.a("number");
+        pm.expect(response).to.have.property("limit").that.is.a("number");
+        pm.expect(response).to.have.property("offset").that.is.a("number");
+      });
+
+      pm.test("Each dish has the expected response fields", function () {
+        const response = pm.response.json();
+
+        response.items.forEach((dish) => {
+          pm.expect(dish).to.have.property("id").that.is.a("number");
+          pm.expect(dish).to.have.property("restaurantId").that.is.a("number");
+          pm.expect(dish).to.have.property("name").that.is.a("string");
+          pm.expect(dish).to.have.property("priceSantim").that.is.a("number");
+        });
+      });
+
+      pm.test("Every dish belongs to the requested restaurant", function () {
+        const response = pm.response.json();
+        const restaurantId = Number(pm.environment.get("restaurantId"));
+
+        response.items.forEach((dish) => {
+          pm.expect(dish.restaurantId).to.eql(restaurantId);
+        });
+      });
+    language: text/javascript
+order: 1000

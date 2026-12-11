@@ -1,0 +1,30 @@
+$kind: http-request
+name: Get a restaurant by ID
+url: "{{baseUrl}}/restaurants/{{restaurantId}}"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Restaurant retrieval succeeds with HTTP 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Restaurant response has the expected shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id");
+        pm.expect(response.id).to.be.a("number");
+        pm.expect(response).to.have.property("name").that.is.a("string");
+        pm.expect(response).to.have.property("area").that.is.a("string");
+        pm.expect(response).to.have.property("isOpen").that.is.a("boolean");
+      });
+
+      pm.test("Returned restaurant ID matches the saved ID", function () {
+        const response = pm.response.json();
+
+        pm.expect(response.id).to.eql(Number(pm.environment.get("restaurantId")));
+      });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/support-messages"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "message": "My food never arrived, and I need help with my order."
+    }
+auth:
+  type: inherit
+  credentials:
+    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Support message is accepted", function () {
+        pm.response.to.have.status(201);
+      });
+
+      const response = pm.response.json();
+
+      pm.test("Response contains a support message ID", function () {
+        pm.expect(response).to.have.property("id").that.is.a("string");
+      });
+
+      pm.test("Support message starts with PENDING status", function () {
+        pm.expect(response.status).to.eql("PENDING");
+      });
+
+      pm.environment.set("supportMessageId", response.id);
+      pm.environment.set("supportPollAttempts", "0");
+
+      pm.execution.setNextRequest("Poll support triage status");
+    language: text/javascript
+settings: {}
+order: 3995

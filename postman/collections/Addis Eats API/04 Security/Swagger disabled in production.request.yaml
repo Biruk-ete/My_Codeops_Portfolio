@@ -1,0 +1,22 @@
+$kind: http-request
+url: http://localhost:3001/docs
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Swagger documentation is disabled with HTTP 404\", function () {\r
+
+      \  pm.response.to.have.status(404);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Swagger route is not available in production\", function () {\r
+
+      \  pm.expect(pm.response.text()).to.include(\"Cannot GET /docs\");\r
+
+      });"
+    language: text/javascript
+order: 10000

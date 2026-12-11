@@ -1,0 +1,17 @@
+$kind: http-example
+name: Invalid restaurant data.
+request:
+  url: "{{baseUrl}}/restaurants"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

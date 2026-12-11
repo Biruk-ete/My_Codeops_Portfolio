@@ -1,0 +1,21 @@
+$kind: http-example
+name: Missing or invalid access token.
+request:
+  url: "{{baseUrl}}/api/v1/dishes/description-suggestions/:suggestionId/approve"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    suggestionId: "4908.552193881377"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: text
+    content: ""
+order: 3000

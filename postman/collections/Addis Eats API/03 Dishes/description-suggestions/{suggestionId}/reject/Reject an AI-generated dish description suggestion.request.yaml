@@ -1,0 +1,43 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/dishes/description-suggestions/{{approveSuggestionId}}/reject"
+method: POST
+auth:
+  type: inherit
+  credentials:
+    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Staff rejects a suggestion with HTTP 201\", function () {\r
+
+      \  pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Rejected suggestion has the expected response fields\", function () {\r
+
+      \  const response = pm.response.json();\r
+
+      \r
+
+      \  pm.expect(response).to.have.property(\"id\").that.is.a(\"number\");\r
+
+      \  pm.expect(response).to.have.property(\"dishId\").that.is.a(\"number\");\r
+
+      \  pm.expect(response).to.have.property(\"restaurantId\").that.is.a(\"number\");\r
+
+      \  pm.expect(response).to.have.property(\"suggestedDescription\").that.is.a(\"string\");\r
+
+      \  pm.expect(response).to.have.property(\"status\", \"REJECTED\");\r
+
+      \  pm.expect(response).to.have.property(\"reviewerId\").that.is.a(\"string\");\r
+
+      \  pm.expect(response).to.have.property(\"reviewedAt\").that.is.a(\"string\");\r
+
+      });"
+    language: text/javascript
+settings: {}
+examples: ./.resources/Reject an AI-generated dish description suggestion.resources/examples
+order: 1000

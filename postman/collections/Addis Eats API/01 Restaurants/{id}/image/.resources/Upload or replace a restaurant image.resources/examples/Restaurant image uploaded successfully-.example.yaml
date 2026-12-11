@@ -1,0 +1,67 @@
+$kind: http-example
+name: Restaurant image uploaded successfully.
+request:
+  url: "{{baseUrl}}/api/v1/restaurants/:id/image"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: multipart/form-data
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: "4908.552193881377"
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: file
+        src: ""
+        description: ""
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 3310.7719538844804,
+        "name": "string",
+        "area": "Bole",
+        "isOpen": true
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "Bole",
+              "Kazanchis",
+              "Piassa",
+              "Megenagna"
+            ]
+          },
+          "isOpen": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "area",
+          "isOpen"
+        ]
+      }
+order: 1000

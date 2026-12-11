@@ -1,0 +1,21 @@
+$kind: http-example
+name: Staff role required.
+request:
+  url: "{{baseUrl}}/api/v1/dishes/description-suggestions/:suggestionId/reject"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    suggestionId: "4908.552193881377"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 4000

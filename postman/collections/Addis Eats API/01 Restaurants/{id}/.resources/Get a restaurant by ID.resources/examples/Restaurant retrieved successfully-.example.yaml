@@ -1,0 +1,24 @@
+$kind: http-example
+name: Restaurant retrieved successfully.
+request:
+  url: "{{baseUrl}}/restaurants/:id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    id: "2744.612327897229"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 9288.754297740828,
+        "name": "string",
+        "area": "Piassa",
+        "isOpen": false
+      }
+order: 1000

@@ -1,0 +1,45 @@
+$kind: http-example
+name: Order status updated successfully.
+request:
+  url: "{{baseUrl}}/orders/:id/status"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: x-api-key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    id: string
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 2018.5613093917675,
+        "customerName": "string",
+        "area": "Piassa",
+        "status": "preparing",
+        "dishes": [
+          {
+            "name": "string",
+            "priceSantim": 8064.054292656676
+          },
+          {
+            "name": "string",
+            "priceSantim": 9044.571105033814
+          }
+        ],
+        "totalSantim": 5431.826978769113,
+        "telebirrPhone": "string"
+      }
+order: 1000

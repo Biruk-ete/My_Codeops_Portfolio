@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/orders/{{assignedOrderId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Courier can view an assigned order\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      \r
+
+      \    const response = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(response.id).to.eql(\r
+
+      \        Number(pm.environment.get(\"assignedOrderId\"))\r
+
+      \    );\r
+
+      \r
+
+      \    pm.expect(response.courierId).to.eql(\"user-3\");\r
+
+      });"
+    language: text/javascript
+order: 3000

@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/restaurants/{{restaurantId}}/orders?limit=20&offset=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  limit: "20"
+  offset: "0"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Restaurant cannot access another restaurant's orders with HTTP 404", function () {
+        pm.response.to.have.status(404);
+      });
+
+      pm.test("Not found response has the expected error shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("statusCode", 404);
+        pm.expect(response).to.have.property("message").that.is.a("string");
+        pm.expect(response).to.have.property("path").that.is.a("string");
+        pm.expect(response).to.have.property("timestamp").that.is.a("string");
+        pm.expect(response).to.have.property("requestId").that.is.a("string");
+      });
+    language: text/javascript
+order: 5209

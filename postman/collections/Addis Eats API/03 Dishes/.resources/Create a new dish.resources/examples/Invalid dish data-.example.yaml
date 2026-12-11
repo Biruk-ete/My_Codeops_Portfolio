@@ -1,0 +1,17 @@
+$kind: http-example
+name: Invalid dish data.
+request:
+  url: "{{baseUrl}}/dishes"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

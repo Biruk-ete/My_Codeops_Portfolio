@@ -1,0 +1,34 @@
+$kind: http-request
+name: Customer can create an order
+url: "{{baseUrl}}/orders"
+method: POST
+body:
+  type: json
+  content: |
+    {
+      "restaurantId": {{restaurantId}},
+      "customerName": "Test Customer",
+      "area": "Bole",
+      "dishes": [
+        {
+          "name": "Doro Wot",
+          "priceSantim": 42000
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Customer creates an order with HTTP 201", function () {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test("Created order has a valid ID", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id").that.is.a("number");
+
+        pm.environment.set("orderId", response.id);
+      });
+    language: text/javascript
+order: 10000

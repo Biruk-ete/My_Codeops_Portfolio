@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/orders"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"restaurantId\": 1,\r
+
+    \  \"customerName\": \"Test Customer\",\r
+
+    \  \"area\": \"Bole\",\r
+
+    \  \"dishes\": [\r
+
+    \    {\r
+
+    \      \"name\": \"Doro Wot\",\r
+
+    \      \"priceSantim\": 42000\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+order: 16000

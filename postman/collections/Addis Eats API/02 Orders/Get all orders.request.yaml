@@ -1,0 +1,50 @@
+$kind: http-request
+url: "{{baseUrl}}/orders?limit=20&offset=0&sort=customerName"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  limit: "20"
+  offset: "0"
+  sort: customerName
+auth:
+  type: inherit
+  credentials:
+    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Get all orders succeeds with HTTP 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Orders response has the expected pagination shape", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("items").that.is.an("array");
+        pm.expect(response).to.have.property("total").that.is.a("number");
+        pm.expect(response).to.have.property("limit").that.is.a("number");
+        pm.expect(response).to.have.property("offset").that.is.a("number");
+      });
+
+      pm.test("Each order has the expected fields", function () {
+        const response = pm.response.json();
+
+        response.items.forEach((order) => {
+          pm.expect(order).to.have.property("id").that.is.a("number");
+          pm.expect(order).to.have.property("customerName").that.is.a("string");
+          pm.expect(order).to.have.property("restaurantId").that.is.a("number");
+          pm.expect(order).to.have.property("status").that.is.a("string");
+          pm.expect(order).to.have.property("totalSantim").that.is.a("number");
+        });
+      });
+
+      pm.test("Orders are sorted by customer name", function () {
+        const response = pm.response.json();
+        const names = response.items.map((order) => order.customerName);
+        const sortedNames = [...names].sort((a, b) => a.localeCompare(b));
+
+        pm.expect(names).to.eql(sortedNames);
+      });
+    language: text/javascript
+order: 2000

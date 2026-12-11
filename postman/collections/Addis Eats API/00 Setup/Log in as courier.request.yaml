@@ -1,0 +1,34 @@
+$kind: http-request
+name: Log in as courier
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: |
+    {
+      "email": "{{courierEmail}}",
+      "password": "{{courierPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Courier login succeeds", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Login response contains access and refresh tokens", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("accessToken").that.is.a("string").and.not.empty;
+        pm.expect(response).to.have.property("refreshToken").that.is.a("string").and.not.empty;
+      });
+
+      if (pm.response.code === 200) {
+        const response = pm.response.json();
+        pm.environment.set("accessToken", response.accessToken);
+        pm.environment.set("refreshToken", response.refreshToken);
+      }
+    language: text/javascript
+order: 6000

@@ -1,0 +1,22 @@
+$kind: http-example
+name: Invalid restaurant ID or query parameters.
+request:
+  url: "{{baseUrl}}/dishes?restaurantId=2744.612327897229&limit=20&offset=0&sort=name"
+  method: GET
+  queryParams:
+    - key: restaurantId
+      value: "2744.612327897229"
+      description: Filter dishes by restaurant ID.
+    - key: limit
+      value: "20"
+    - key: offset
+      value: "0"
+    - key: sort
+      value: name
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

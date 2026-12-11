@@ -1,0 +1,102 @@
+[
+  {
+    "input": "My order is late.",
+    "expectedCategory": "DELIVERY_FAILURE",
+    "expectedUrgency": "HIGH"
+  },
+  {
+    "input": "My food never arrived.",
+    "expectedCategory": "DELIVERY_FAILURE",
+    "expectedUrgency": "HIGH"
+  },
+  {
+    "input": "Where is my order? It has been delayed.",
+    "expectedCategory": "DELIVERY_FAILURE",
+    "expectedUrgency": "HIGH"
+  },
+  {
+    "input": "የእኔ ትዕዛዝ ዘግይቷል።",
+    "expectedCategory": "DELIVERY_FAILURE",
+    "expectedUrgency": "HIGH"
+  },
+  {
+    "input": "ምግቤ አልደረሰም።",
+    "expectedCategory": "DELIVERY_FAILURE",
+    "expectedUrgency": "HIGH"
+  },
+  {
+    "input": "My food is cold.",
+    "expectedCategory": "FOOD_QUALITY",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "The food was spoiled.",
+    "expectedCategory": "FOOD_QUALITY",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "The chicken is undercooked.",
+    "expectedCategory": "FOOD_QUALITY",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "ምግቡ ቀዝቃዛ ነው።",
+    "expectedCategory": "FOOD_QUALITY",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "I was charged twice.",
+    "expectedCategory": "PAYMENT",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "I need a refund for my payment.",
+    "expectedCategory": "PAYMENT",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "Money was deducted from my account.",
+    "expectedCategory": "PAYMENT",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "ገንዘብ ከአካውንቴ ተቆረጠ።",
+    "expectedCategory": "PAYMENT",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "I cannot log in to my account.",
+    "expectedCategory": "ACCOUNT",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "I forgot my password.",
+    "expectedCategory": "ACCOUNT",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "I need to reset my password.",
+    "expectedCategory": "ACCOUNT",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "ወደ መለያዬ መግባት አልቻልኩም።",
+    "expectedCategory": "ACCOUNT",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "Thank you for the excellent service.",
+    "expectedCategory": "OTHER",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "Do you have a restaurant near Bole?",
+    "expectedCategory": "OTHER",
+    "expectedUrgency": "LOW"
+  },
+  {
+    "input": "I would like to know your opening hours.",
+    "expectedCategory": "OTHER",
+    "expectedUrgency": "LOW"
+  }
+]

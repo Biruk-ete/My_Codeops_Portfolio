@@ -1,0 +1,18 @@
+$kind: http-example
+name: Staff role required.
+request:
+  url: "{{baseUrl}}/orders/:id"
+  method: DELETE
+  headers:
+    - key: x-api-key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    id: string
+response:
+  statusCode: 403
+  statusText: Forbidden
+  body:
+    type: text
+    content: ""
+order: 3000

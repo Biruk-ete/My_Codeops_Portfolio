@@ -1,0 +1,22 @@
+$kind: http-example
+name: Invalid area or query parameters.
+request:
+  url: "{{baseUrl}}/restaurants?limit=20&offset=0&sort=name&area=Piassa"
+  method: GET
+  queryParams:
+    - key: limit
+      value: "20"
+    - key: offset
+      value: "0"
+    - key: sort
+      value: name
+    - key: area
+      value: Piassa
+      description: Filter restaurants by area.
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

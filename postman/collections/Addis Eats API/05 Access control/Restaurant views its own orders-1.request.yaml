@@ -1,0 +1,5 @@
+$kind: http-request
+name: Restaurant views its own orders
+url: "{{baseUrl}}/orders"
+method: GET
+order: 5000

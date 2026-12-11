@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/orders/4/status"
+method: PATCH
+body:
+  type: json
+  content: "{\r\n  \"status\": \"delivered\"\r\n}"
+order: 4358

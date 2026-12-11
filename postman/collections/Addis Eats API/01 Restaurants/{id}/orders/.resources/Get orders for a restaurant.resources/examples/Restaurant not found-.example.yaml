@@ -1,0 +1,18 @@
+$kind: http-example
+name: Restaurant not found.
+request:
+  url: "{{baseUrl}}/restaurants/:id/orders?limit=20&offset=0&sort=customerName"
+  method: GET
+  queryParams:
+    limit: "20"
+    offset: "0"
+    sort: customerName
+  pathVariables:
+    id: "2744.612327897229"
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 3000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/health/block"
+method: GET
+order: 4000

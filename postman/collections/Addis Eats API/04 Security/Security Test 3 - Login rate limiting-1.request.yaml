@@ -1,0 +1,42 @@
+$kind: http-request
+name: Login rate limiting blocks the sixth attempt
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: |
+    {
+      "email": "{{customer1Email}}",
+      "password": "{{rateLimitPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |
+      pm.variables.set(
+        "rateLimitPassword",
+        `Wrong-${Date.now()}-${Math.random()}`
+      );
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Login request returns the expected status", function () {
+        pm.expect(pm.response.code).to.be.oneOf([401, 429]);
+      });
+
+      if (pm.response.code === 429) {
+        pm.test("Rate limit response has the expected error shape", function () {
+          const body = pm.response.json();
+
+          pm.expect(body).to.have.property("statusCode", 429);
+          pm.expect(body).to.have.property("message");
+          pm.expect(body).to.have.property("path").that.is.a("string");
+          pm.expect(body).to.have.property("timestamp").that.is.a("string");
+          pm.expect(body).to.have.property("requestId").that.is.a("string");
+        });
+      }
+    language: text/javascript
+order: 5000

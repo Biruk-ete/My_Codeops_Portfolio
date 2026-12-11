@@ -1,0 +1,8 @@
+$kind: collection
+description: Food delivery API for Addis Ababa. Monetary amounts are represented in santim, and phone numbers use TeleBirr format.
+variables:
+  baseUrl: /
+auth:
+  type: bearer
+  credentials:
+    token: "{{accessToken}}"

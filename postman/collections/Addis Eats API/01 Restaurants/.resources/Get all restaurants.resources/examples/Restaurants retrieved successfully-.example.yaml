@@ -1,0 +1,40 @@
+$kind: http-example
+name: Restaurants retrieved successfully.
+request:
+  url: "{{baseUrl}}/restaurants?limit=20&offset=0&sort=name&area=Piassa"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: limit
+      value: "20"
+    - key: offset
+      value: "0"
+    - key: sort
+      value: name
+    - key: area
+      value: Piassa
+      description: Filter restaurants by area.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 7392.150476959907,
+          "name": "string",
+          "area": "Megenagna",
+          "isOpen": false
+        },
+        {
+          "id": 9633.187369464153,
+          "name": "string",
+          "area": "Kazanchis",
+          "isOpen": true
+        }
+      ]
+order: 1000

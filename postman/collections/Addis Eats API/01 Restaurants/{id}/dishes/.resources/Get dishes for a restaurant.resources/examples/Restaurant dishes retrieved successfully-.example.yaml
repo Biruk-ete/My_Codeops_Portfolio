@@ -1,0 +1,32 @@
+$kind: http-example
+name: Restaurant dishes retrieved successfully.
+request:
+  url: "{{baseUrl}}/restaurants/:id/dishes"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    id: "2744.612327897229"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 6929.543925871505,
+          "restaurantId": 2458.0826096054884,
+          "name": "string",
+          "priceSantim": 1735.7283353947994
+        },
+        {
+          "id": 5815.468927760603,
+          "restaurantId": 9063.993798872118,
+          "name": "string",
+          "priceSantim": 4499.863265363745
+        }
+      ]
+order: 1000

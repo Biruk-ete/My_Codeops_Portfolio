@@ -1,0 +1,19 @@
+$kind: http-example
+name: Pending suggestions retrieved successfully.
+request:
+  url: "{{baseUrl}}/api/v1/dishes/description-suggestions/pending"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

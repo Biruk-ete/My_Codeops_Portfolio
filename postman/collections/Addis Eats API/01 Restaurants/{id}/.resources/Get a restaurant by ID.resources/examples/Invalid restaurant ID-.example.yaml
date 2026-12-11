@@ -1,0 +1,14 @@
+$kind: http-example
+name: Invalid restaurant ID.
+request:
+  url: "{{baseUrl}}/restaurants/:id"
+  method: GET
+  pathVariables:
+    id: "2744.612327897229"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

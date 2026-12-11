@@ -1,0 +1,5 @@
+# Postman local environments and secrets
+postman/environments/*.environment.yaml
+
+# Keep safe example environment templates
+!postman/environments/*.environment.example.yaml

@@ -1,0 +1,26 @@
+$kind: http-example
+name: Restaurant created successfully.
+request:
+  url: "{{baseUrl}}/restaurants"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 9288.754297740828,
+        "name": "string",
+        "area": "Piassa",
+        "isOpen": false
+      }
+order: 1000

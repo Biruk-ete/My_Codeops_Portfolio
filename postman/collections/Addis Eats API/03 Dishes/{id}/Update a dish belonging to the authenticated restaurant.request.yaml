@@ -1,0 +1,40 @@
+$kind: http-request
+name: Update a dish belonging to the authenticated restaurant
+url: "{{baseUrl}}/dishes/{{dishId}}"
+method: PATCH
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: |
+    {
+      "name": "Updated Newman Test Dish",
+      "priceSantim": 42500
+    }
+auth:
+  type: inherit
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Restaurant updates its dish with HTTP 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Updated dish has the expected response fields", function () {
+        const response = pm.response.json();
+
+        pm.expect(response).to.have.property("id").that.is.a("number");
+        pm.expect(response).to.have.property("name").that.is.a("string");
+        pm.expect(response).to.have.property("priceSantim").that.is.a("number");
+        pm.expect(response).to.have.property("restaurantId").that.is.a("number");
+      });
+
+      pm.test("Dish contains the updated values", function () {
+        const response = pm.response.json();
+
+        pm.expect(response.id).to.eql(Number(pm.environment.get("dishId")));
+        pm.expect(response.name).to.eql("Updated Newman Test Dish");
+        pm.expect(response.priceSantim).to.eql(42500);
+      });
+    language: text/javascript
+order: 5000
