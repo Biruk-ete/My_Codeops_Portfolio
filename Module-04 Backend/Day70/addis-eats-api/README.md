@@ -354,3 +354,25 @@ A distributed WebSocket deployment using a Redis adapter is not included in the 
 ## License
 
 This project is developed as part of a backend software development training program.
+
+## Clean-Clone Verification
+
+The Day 70 repository was cloned into a fresh directory directly from GitHub and verified independently on December 12, 2026.
+
+The following steps completed successfully:
+
+| Verification | Result |
+|---|---|
+| Fresh GitHub clone | Passed |
+| Dependency installation (`npm ci`) | Passed |
+| Seed validation (`npm run seed`) | Passed |
+| Architecture audit (`npm run audit`) | 12/12 checks passed |
+| TypeScript verification (`npx tsc --noEmit`) | Passed |
+| Unit tests | 34 suites, 328 tests passed |
+| Production build (`npm run build`) | Passed |
+| NestJS application startup | Passed |
+| Newman API integration tests | 8 requests, 13 assertions, 0 failures |
+
+The application started successfully with Redis running, and the Newman collection verified registration, authentication, authorization, token refresh, and refresh-token reuse protection.
+
+**Dependency note:** `npm ci` completed successfully but reported 49 dependency vulnerabilities. These require further dependency security review.

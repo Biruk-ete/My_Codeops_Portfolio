@@ -62,7 +62,7 @@ A Postman collection and the `test:api` npm script are available. The current co
 
 **Verification:**
 
-The command `npm run test:api` completed successfully with eight requests executed, thirteen assertions passed, and zero failures.
+The command `npm run test:api` completed successfully with eight requests executed, thirteen assertions passed, and zero failures during clean-clone verification.
 
 **Impact:**
 
@@ -72,21 +72,21 @@ The current collection verifies important authentication and API integration wor
 
 Expand the Newman collection with additional endpoint, authorization, validation, and error-handling scenarios.
 
-## 5. Clean-Clone Verification Has Not Been Completed
+## 5. Seed Script Does Not Populate the Running API
 
 **Priority:** Medium
 
 **Current limitation:**
 
-The documented setup instructions have not yet been verified through a fresh clone of the repository on a clean environment.
+The seed script creates and validates its own in-memory repository instances. It does not populate the repositories used by the running NestJS application.
 
 **Impact:**
 
-There is not yet evidence that a developer unfamiliar with the project can follow the README and successfully install, configure, seed, start, and test the application without assistance.
+The seed command successfully verifies the required users, roles, restaurants, dishes, and order statuses, but those records are not available through the running API.
 
 **Recommended improvement:**
 
-Perform the documented clean-clone procedure, correct any missing setup instructions, and record the actual verification results.
+Introduce shared persistent storage or redesign the seed process to initialize the application's actual repositories. Add integration tests that verify seeded records through API endpoints.
 
 ---
 
