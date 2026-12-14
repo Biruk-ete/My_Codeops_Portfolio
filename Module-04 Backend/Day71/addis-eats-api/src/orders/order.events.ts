@@ -1,0 +1,30 @@
+import type { Order, OrderStatus } from './order.types';
+
+export const ORDER_STATUS_CHANGED = 'order.status_changed';
+export const ORDER_CREATED = 'order.created';
+
+export class OrderStatusChangedEvent {
+  constructor(
+    public readonly orderId: number,
+    public readonly previousStatus: OrderStatus,
+    public readonly status: OrderStatus,
+  ) {}
+}
+
+export class OrderCreatedEvent {
+  public readonly orderId: number;
+  public readonly restaurantId: number;
+  public readonly customerName: string;
+  public readonly area: string;
+  public readonly dishes: Order['dishes'];
+  public readonly totalSantim: number;
+
+  constructor(order: Order) {
+    this.orderId = order.id;
+    this.restaurantId = order.restaurantId;
+    this.customerName = order.customerName;
+    this.area = order.area;
+    this.dishes = order.dishes;
+    this.totalSantim = order.totalSantim;
+  }
+}
