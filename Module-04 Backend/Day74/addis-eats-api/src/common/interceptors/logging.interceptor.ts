@@ -1,11 +1,11 @@
 import {
   CallHandler,
   ExecutionContext,
+  HttpException,
   Injectable,
   NestInterceptor,
-  HttpException,
 } from '@nestjs/common';
-import { Request } from 'express';
+import type { Request } from 'express';
 import { PinoLogger } from 'nestjs-pino';
 import { Observable, tap } from 'rxjs';
 
@@ -16,18 +16,35 @@ export class LoggingInterceptor implements NestInterceptor {
   }
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
-    const request = context.switchToHttp().getRequest<Request>();
-    const { method, path } = request;
     const handler = context.getHandler().name;
-    const requestId = request.headers['x-request-id'];
     const startTime = Date.now();
 
-    const logContext = {
-      method,
-      url: path,
+    const logContext: Record<string, unknown> = {
       handler,
-      ...(typeof requestId === 'string' ? { requestId } : {}),
+      contextType: context.getType(),
     };
+
+    if (context.getType() === 'http') {
+      const request = context.switchToHttp().getRequest<Request>();
+
+      if (request) {
+        const requestId = request.headers?.['x-request-id'];
+
+        Object.assign(logContext, {
+          method: request.method,
+          url: request.path,
+          ...(typeof requestId === 'string' ? { requestId } : {}),
+        });
+      }
+    } else if (context.getType() === 'ws') {
+      const client = context.switchToWs().getClient<{
+        id?: string;
+      }>();
+
+      Object.assign(logContext, {
+        clientId: client?.id,
+      });
+    }
 
     return next.handle().pipe(
       tap({
@@ -49,6 +66,9 @@ export class LoggingInterceptor implements NestInterceptor {
             ...logContext,
             statusCode,
             durationMs: Date.now() - startTime,
+            errorMessage:
+              error instanceof Error ? error.message : String(error),
+            errorStack: error instanceof Error ? error.stack : undefined,
           };
 
           if (statusCode >= 500) {

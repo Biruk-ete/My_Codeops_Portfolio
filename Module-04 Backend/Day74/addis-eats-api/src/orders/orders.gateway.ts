@@ -267,9 +267,8 @@ export class OrdersGateway implements OnGatewayConnection, OnGatewayDisconnect {
       });
     } catch (error) {
       this.logger.error(
-        `Dish description generation failed for dish ${dish.id}: ${
-          error instanceof Error ? error.message : 'Unknown error'
-        }`,
+        `Dish description generation failed for dish ${dish.id}`,
+        error instanceof Error ? error.stack : String(error),
       );
 
       client.emit('dish.description.error', {
