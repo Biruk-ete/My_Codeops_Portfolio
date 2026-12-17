@@ -26,3 +26,7 @@ scripts:
       });"
     language: text/javascript
 order: 3000
+auth:
+  type: bearer
+  credentials:
+    token: "{{courierAccessToken}}"

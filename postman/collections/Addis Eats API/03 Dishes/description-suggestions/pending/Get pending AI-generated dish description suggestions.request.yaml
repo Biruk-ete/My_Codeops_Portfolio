@@ -3,78 +3,52 @@ description: ""
 url: "{{baseUrl}}/dishes/description-suggestions/pending"
 method: GET
 auth:
-  type: inherit
+  type: bearer
   credentials:
-    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+    token: "{{staffAccessToken}}"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Staff retrieves pending suggestions with HTTP 200\", function () {\r
+    code: |
+      pm.test("Staff retrieves pending suggestions with HTTP 200", function () {
+        pm.response.to.have.status(200);
+      });
 
-      \  pm.response.to.have.status(200);\r
+      const response = pm.response.json();
 
-      });\r
+      pm.test("Response has the expected pagination shape", function () {
+        pm.expect(response).to.have.property("items").that.is.an("array");
+        pm.expect(response).to.have.property("total").that.is.a("number");
+        pm.expect(response).to.have.property("limit").that.is.a("number");
+        pm.expect(response).to.have.property("offset").that.is.a("number");
+      });
 
-      \r
+      if (Array.isArray(response.items)) {
+        pm.test("Each suggestion has the expected fields", function () {
+          response.items.forEach((suggestion) => {
+            pm.expect(suggestion).to.have.property("id").that.is.a("number");
+            pm.expect(suggestion).to.have.property("dishId").that.is.a("number");
+            pm.expect(suggestion).to.have.property("restaurantId").that.is.a("number");
+            pm.expect(suggestion).to.have.property("suggestedDescription").that.is.a("string");
+            pm.expect(suggestion).to.have.property("status", "PENDING");
+            pm.expect(suggestion).to.have.property("generatedAt").that.is.a("string");
+          });
+        });
 
-      const pendingSuggestions = pm.response.json();\r
+        if (response.items.length >= 1) {
+          pm.environment.set("approveSuggestionId", response.items[0].id);
+        } else {
+          pm.environment.unset("approveSuggestionId");
+        }
 
-      \r
-
-      pm.test(\"Response is an array\", function () {\r
-
-      \  pm.expect(pendingSuggestions).to.be.an(\"array\");\r
-
-      });\r
-
-      \r
-
-      if (Array.isArray(pendingSuggestions)) {\r
-
-      \  pm.test(\"Each suggestion has the expected fields\", function () {\r
-
-      \    pendingSuggestions.forEach((suggestion) => {\r
-
-      \      pm.expect(suggestion).to.have.property(\"id\").that.is.a(\"number\");\r
-
-      \      pm.expect(suggestion).to.have.property(\"dishId\").that.is.a(\"number\");\r
-
-      \      pm.expect(suggestion).to.have.property(\"restaurantId\").that.is.a(\"number\");\r
-
-      \      pm.expect(suggestion).to.have.property(\"suggestedDescription\").that.is.a(\"string\");\r
-
-      \      pm.expect(suggestion).to.have.property(\"status\", \"PENDING\");\r
-
-      \      pm.expect(suggestion).to.have.property(\"generatedAt\").that.is.a(\"string\");\r
-
-      \    });\r
-
-      \  });\r
-
-      \r
-
-      \  if (pendingSuggestions.length >= 1) {\r
-
-      \    pm.environment.set(\"approveSuggestionId\", pendingSuggestions[0].id);\r
-
-      \  } else {\r
-
-      \    pm.environment.unset(\"approveSuggestionId\");\r
-
-      \  }\r
-
-      \r
-
-      \  if (pendingSuggestions.length >= 2) {\r
-
-      \    pm.environment.set(\"rejectSuggestionId\", pendingSuggestions[1].id);\r
-
-      \  } else {\r
-
-      \    pm.environment.unset(\"rejectSuggestionId\");\r
-
-      \  }\r
-
-      }"
+        if (response.items.length >= 2) {
+          pm.environment.set("rejectSuggestionId", response.items[1].id);
+        } else {
+          pm.environment.unset("rejectSuggestionId");
+        }
+      } else {
+        pm.environment.unset("approveSuggestionId");
+        pm.environment.unset("rejectSuggestionId");
+      }
     language: text/javascript
 settings: {}
 examples: ./.resources/Get pending AI-generated dish description suggestions.resources/examples

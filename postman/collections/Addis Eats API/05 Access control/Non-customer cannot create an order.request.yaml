@@ -25,3 +25,7 @@ body:
 
     }"
 order: 16000
+auth:
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"

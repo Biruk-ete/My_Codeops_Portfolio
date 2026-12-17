@@ -11,11 +11,14 @@ body:
       "area": "Bole",
       "dishes": [
         {
-          "name": "Doro Wot",
-          "priceSantim": 42000
+          "dishId": 1
         }
       ]
     }
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer1AccessToken}}"
 scripts:
   - type: afterResponse
     code: |
@@ -23,12 +26,14 @@ scripts:
         pm.response.to.have.status(201);
       });
 
-      pm.test("Created order has a valid ID", function () {
+      if (pm.response.code === 201) {
         const response = pm.response.json();
 
-        pm.expect(response).to.have.property("id").that.is.a("number");
+        pm.test("Created order has a valid ID", function () {
+          pm.expect(response).to.have.property("id").that.is.a("number");
+        });
 
-        pm.environment.set("orderId", response.id);
-      });
+        pm.environment.set("customerCreatedOrderId", response.id);
+      }
     language: text/javascript
 order: 10000

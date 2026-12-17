@@ -27,8 +27,8 @@ scripts:
 
       if (pm.response.code === 200) {
         const response = pm.response.json();
-        pm.environment.set("accessToken", response.accessToken);
-        pm.environment.set("refreshToken", response.refreshToken);
+        pm.environment.set("customer2AccessToken", response.accessToken);
+        pm.environment.set("customer2RefreshToken", response.refreshToken);
       }
     language: text/javascript
 order: 3000

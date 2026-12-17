@@ -12,7 +12,9 @@ body:
       "priceSantim": 42500
     }
 auth:
-  type: inherit
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"
 scripts:
   - type: afterResponse
     code: |
@@ -37,4 +39,4 @@ scripts:
         pm.expect(response.priceSantim).to.eql(42500);
       });
     language: text/javascript
-order: 5000
+order: 4000

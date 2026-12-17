@@ -1,6 +1,6 @@
 $kind: http-request
 name: Restaurant cannot update another restaurant's order
-url: "{{baseUrl}}/orders/{{orderId}}/status"
+url: "{{baseUrl}}/orders/2/status"
 method: PATCH
 body:
   type: json
@@ -26,3 +26,7 @@ scripts:
       });
     language: text/javascript
 order: 6000
+auth:
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"

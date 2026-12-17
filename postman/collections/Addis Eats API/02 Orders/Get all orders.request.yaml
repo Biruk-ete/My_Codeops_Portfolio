@@ -8,9 +8,9 @@ queryParams:
   offset: "0"
   sort: customerName
 auth:
-  type: inherit
+  type: bearer
   credentials:
-    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+    token: "{{customer1AccessToken}}"
 scripts:
   - type: afterResponse
     code: |

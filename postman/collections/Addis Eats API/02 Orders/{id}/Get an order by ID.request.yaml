@@ -5,7 +5,9 @@ method: GET
 headers:
   Accept: application/json
 auth:
-  type: inherit
+  type: bearer
+  credentials:
+    token: "{{customer1AccessToken}}"
 scripts:
   - type: afterResponse
     code: |
@@ -29,4 +31,4 @@ scripts:
         pm.expect(response.id).to.eql(Number(pm.environment.get("orderId")));
       });
     language: text/javascript
-order: 2000
+order: 1000

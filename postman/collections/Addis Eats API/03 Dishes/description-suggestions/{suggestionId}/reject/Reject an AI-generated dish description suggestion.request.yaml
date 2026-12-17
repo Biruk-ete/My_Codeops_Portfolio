@@ -1,11 +1,11 @@
 $kind: http-request
 description: ""
-url: "{{baseUrl}}/dishes/description-suggestions/{{approveSuggestionId}}/reject"
+url: "{{baseUrl}}/dishes/description-suggestions/{{rejectSuggestionId}}/reject"
 method: POST
 auth:
-  type: inherit
+  type: bearer
   credentials:
-    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+    token: "{{staffAccessToken}}"
 scripts:
   - type: afterResponse
     code: "pm.test(\"Staff rejects a suggestion with HTTP 201\", function () {\r

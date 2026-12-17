@@ -8,12 +8,12 @@ body:
   type: json
   content: |
     {
-      "status": "confirmed"
+      "status": "preparing"
     }
 auth:
-  type: inherit
+  type: bearer
   credentials:
-    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+    token: "{{restaurantAccessToken}}"
 scripts:
   - type: afterResponse
     code: |
@@ -30,10 +30,10 @@ scripts:
         pm.expect(response).to.have.property("totalSantim").that.is.a("number");
       });
 
-      pm.test("Order status is updated to confirmed", function () {
+      pm.test("Order status is updated to preparing", function () {
         const response = pm.response.json();
 
-        pm.expect(response.status).to.eql("confirmed");
+        pm.expect(response.status).to.eql("preparing");
       });
     language: text/javascript
-order: 1000
+order: 2000

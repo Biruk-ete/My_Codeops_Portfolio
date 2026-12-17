@@ -2,13 +2,10 @@ $kind: http-request
 description: ""
 url: "{{baseUrl}}/dishes/description-suggestions/{{approveSuggestionId}}/approve"
 method: POST
-body:
-  type: text
-  content: ""
 auth:
-  type: inherit
+  type: bearer
   credentials:
-    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+    token: "{{staffAccessToken}}"
 scripts:
   - type: afterResponse
     code: "pm.test(\"Staff approves a suggestion with HTTP 201\", function () {\r

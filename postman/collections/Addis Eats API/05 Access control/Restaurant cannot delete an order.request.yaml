@@ -2,3 +2,7 @@ $kind: http-request
 url: "{{baseUrl}}/orders/12"
 method: DELETE
 order: 7903
+auth:
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"

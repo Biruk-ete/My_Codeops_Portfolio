@@ -2,3 +2,7 @@ $kind: http-request
 url: "{{baseUrl}}/orders/2"
 method: GET
 order: 9746
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer1AccessToken}}"

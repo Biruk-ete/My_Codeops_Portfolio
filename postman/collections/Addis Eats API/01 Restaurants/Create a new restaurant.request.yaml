@@ -36,7 +36,7 @@ scripts:
       });
 
       if (pm.response.code === 201) {
-        pm.environment.set("restaurantId", pm.response.json().id);
+        pm.environment.set("createdRestaurantId", pm.response.json().id);
       }
     language: text/javascript
 order: 3000

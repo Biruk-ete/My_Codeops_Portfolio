@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/restaurants/{{restaurantId}}/orders?limit=20&offset=0"
+url: "{{baseUrl}}/restaurants/2/orders?limit=20&offset=0"
 method: GET
 headers:
   Accept: application/json
@@ -24,3 +24,7 @@ scripts:
       });
     language: text/javascript
 order: 5209
+auth:
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"

@@ -1,6 +1,6 @@
 $kind: http-request
 name: Get dishes for a restaurant
-url: "{{baseUrl}}/restaurants/{{restaurantId}}/dishes"
+url: "{{baseUrl}}/restaurants/{{createdRestaurantId}}/dishes"
 method: GET
 headers:
   Accept: application/json
@@ -33,10 +33,10 @@ scripts:
 
       pm.test("Every dish belongs to the requested restaurant", function () {
         const response = pm.response.json();
-        const restaurantId = Number(pm.environment.get("restaurantId"));
+        const createdRestaurantId = Number(pm.environment.get("createdRestaurantId"));
 
         response.items.forEach((dish) => {
-          pm.expect(dish.restaurantId).to.eql(restaurantId);
+          pm.expect(dish.restaurantId).to.eql(createdRestaurantId);
         });
       });
     language: text/javascript

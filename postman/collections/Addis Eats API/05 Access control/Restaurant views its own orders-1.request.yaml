@@ -3,3 +3,7 @@ name: Restaurant views its own orders
 url: "{{baseUrl}}/orders"
 method: GET
 order: 5000
+auth:
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"

@@ -21,7 +21,9 @@ queryParams:
     disabled: false
     description: ""
 auth:
-  type: inherit
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"
 scripts:
   - type: afterResponse
     code: |

@@ -9,8 +9,8 @@ body:
   content: |
     {
       "email": "{{massAssignmentEmail}}",
-      "password": "TestPassword@123"
-    //   "roles": ["staff"]
+      "password": "TestPassword@123",
+      "roles": ["staff"]
     }
 auth:
   type: noauth

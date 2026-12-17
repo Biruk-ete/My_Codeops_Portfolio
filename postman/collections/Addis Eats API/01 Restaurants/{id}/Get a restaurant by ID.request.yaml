@@ -1,6 +1,6 @@
 $kind: http-request
 name: Get a restaurant by ID
-url: "{{baseUrl}}/restaurants/{{restaurantId}}"
+url: "{{baseUrl}}/restaurants/{{createdRestaurantId}}"
 method: GET
 headers:
   Accept: application/json
@@ -24,7 +24,7 @@ scripts:
       pm.test("Returned restaurant ID matches the saved ID", function () {
         const response = pm.response.json();
 
-        pm.expect(response.id).to.eql(Number(pm.environment.get("restaurantId")));
+        pm.expect(response.id).to.eql(Number(pm.environment.get("createdRestaurantId")));
       });
     language: text/javascript
 order: 3000

@@ -5,9 +5,9 @@ method: DELETE
 headers:
   Accept: application/json
 auth:
-  type: inherit
+  type: bearer
   credentials:
-    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+    token: "{{staffAccessToken}}"
 scripts:
   - type: afterResponse
     code: |

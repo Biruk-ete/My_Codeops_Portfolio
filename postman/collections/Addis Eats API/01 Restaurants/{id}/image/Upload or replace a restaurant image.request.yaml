@@ -1,6 +1,6 @@
 $kind: http-request
 name: Upload or replace a restaurant image
-url: "{{baseUrl}}/restaurants/{{restaurantId}}/image"
+url: '{{baseUrl}}/restaurants/{{restaurantId}}/image'
 method: POST
 headers:
   Accept: application/json
@@ -9,15 +9,13 @@ body:
   content:
     - type: file
       key: file
-      src:
-        - ""
-        - /C:/Users/biruk/Downloads/Google Maps.jpg
-      description: ""
+      src: restaurant-test.jpg
+      description: ''
       disabled: false
 auth:
-  type: inherit
+  type: bearer
   credentials:
-    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+    token: '{{restaurantAccessToken}}'
 scripts:
   - type: afterResponse
     code: |

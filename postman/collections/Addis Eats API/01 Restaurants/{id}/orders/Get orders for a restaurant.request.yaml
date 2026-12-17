@@ -1,9 +1,12 @@
 $kind: http-request
-name: Get orders for a restaurant
-url: "{{baseUrl}}/restaurants/{{restaurantId}}/orders?limit=20&offset=0&sort=customerName"
+url: "{{baseUrl}}/restaurants/{{createdRestaurantId}}/orders?limit=20&offset=0&sort=customerName"
 method: GET
 headers:
   Accept: application/json
+queryParams:
+  limit: "20"
+  offset: "0"
+  sort: customerName
 scripts:
   - type: afterResponse
     code: |
@@ -35,10 +38,10 @@ scripts:
 
       pm.test("Orders belong to the requested restaurant", function () {
         const response = pm.response.json();
-        const restaurantId = Number(pm.environment.get("restaurantId"));
+        const createdRestaurantId = Number(pm.environment.get("createdRestaurantId"));
 
         response.items.forEach((order) => {
-          pm.expect(order.restaurantId).to.eql(restaurantId);
+          pm.expect(order.restaurantId).to.eql(createdRestaurantId);
         });
       });
 

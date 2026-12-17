@@ -12,7 +12,9 @@ body:
       "priceSantim": 42000
     }
 auth:
-  type: inherit
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"
 scripts:
   - type: beforeRequest
     code: |

@@ -3,7 +3,9 @@ name: Delete a dish belonging to the authenticated restaurant
 url: "{{baseUrl}}/dishes/{{dishId}}"
 method: DELETE
 auth:
-  type: inherit
+  type: bearer
+  credentials:
+    token: "{{restaurantAccessToken}}"
 scripts:
   - type: afterResponse
     code: |
@@ -15,4 +17,4 @@ scripts:
         pm.expect(pm.response.text()).to.eql("");
       });
     language: text/javascript
-order: 4000
+order: 5000

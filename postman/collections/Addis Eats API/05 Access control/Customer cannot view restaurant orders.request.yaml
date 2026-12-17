@@ -24,3 +24,7 @@ scripts:
       });
     language: text/javascript
 order: 9000
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer1AccessToken}}"

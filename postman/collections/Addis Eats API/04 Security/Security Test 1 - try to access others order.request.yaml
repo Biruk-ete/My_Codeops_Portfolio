@@ -1,13 +1,13 @@
 $kind: http-request
 name: Customer cannot access another customer's order
-url: "{{baseUrl}}/orders/{{orderId}}"
+url: "{{baseUrl}}/orders/2"
 method: GET
 headers:
   Accept: application/json
 auth:
-  type: inherit
+  type: bearer
   credentials:
-    id: collection-2EFFdEaE22CF2eB867BdA01f-bearer
+    token: "{{customer1AccessToken}}"
 scripts:
   - type: afterResponse
     code: |
